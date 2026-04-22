@@ -1,0 +1,62 @@
+{
+  "name": "automation-manager-app",
+  "version": "1.0.0",
+  "description": "A premium macOS app to manage and schedule automation scripts.",
+  "main": "./out/main/index.js",
+  "author": "Antigravity",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "start": "electron-vite preview",
+    "build:mac": "rm -rf dist out && npm run build && electron-builder --mac --x64 --dir && electron-builder --mac --x64"
+  },
+  "dependencies": {
+    "@electron-toolkit/preload": "^3.0.1",
+    "@electron-toolkit/utils": "^3.0.0",
+    "croner": "^9.0.0",
+    "electron-store": "^8.1.0",
+    "framer-motion": "^11.0.0",
+    "lucide-react": "^0.363.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@electron-toolkit/eslint-config-ts": "^2.0.0",
+    "@electron-toolkit/tsconfig": "^1.0.1",
+    "@types/node": "^20.11.30",
+    "@types/react": "^18.2.66",
+    "@types/react-dom": "^18.2.22",
+    "@vitejs/plugin-react": "^4.2.1",
+    "electron": "^29.1.5",
+    "electron-builder": "^26.8.1",
+    "electron-vite": "^2.1.0",
+    "typescript": "^5.4.2",
+    "vite": "^5.2.2"
+  },
+  "build": {
+    "appId": "com.qukeda.bolt",
+    "productName": "Bolt",
+    "executableName": "bolt",
+    "electronVersion": "29.1.5",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "category": "public.app-category.developer-tools",
+      "target": [
+        "dmg"
+      ],
+      "extendInfo": {
+        "NSAppleEventsUsageDescription": "Please allow access to run shell scripts."
+      }
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ]
+  }
+}
